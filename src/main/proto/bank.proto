@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package com.comp5348.bank;
+
+// Define the gRPC service
+service BankService {
+  rpc Prepare (PrepareRequest) returns (PrepareResponse);
+  rpc Commit (CommitRequest) returns (CommitResponse);
+  rpc CreateAccount (CreateAccountRequest) returns (CreateAccountResponse);
+  // TODO 1: define gRPC rollbank service
+  rpc Rollback (RollbackRequest) returns (RollbackResponse);
+}
+
+// Prepare request and response messages
+message PrepareRequest {
+  enum Action {
+    ACTION_UNSPECIFIED = 0;
+    ADD_BALANCE = 1;
+    REDUCE_BALANCE = 2;
+  }
+
+  string accountId = 1;
+  double money = 2;
+  Action action = 3;
+  int64 transactionId = 4;
+}
+
+message PrepareResponse {
+  bool success = 1;
+}
+
+// Commit request and response messages
+message CommitRequest {
+  int64 transactionId = 1;
+}
+
+message CommitResponse {
+  bool success = 1;
+}
+
+// TODO 1: Design the rollback request and response messages
+message RollbackRequest {
+    int64 transactionId = 1;
+}
+
+message RollbackResponse {
+    bool success = 1;
+}
+
+
+// Create Account request and response messages
+message CreateAccountRequest {
+  string accountId = 1;
+  double initialBalance = 2;
+}
+
+message CreateAccountResponse {
+  string status = 1;
+}
